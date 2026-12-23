@@ -1,0 +1,7 @@
+beautifulsoup4
+lxml
+PyMuPDF
+pyproj
+pyshp
+requests
+shapely

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Karta trgovina · Hrvatska</title>
+<meta name="description" content="Pretražite prehrambene trgovine u Hrvatskoj. Usporedite trgovačke lance, tržišne udjele po županijama i financijske rezultate.">
+<meta name="theme-color" content="#08745b">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="filter" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+ <symbol id="list" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></symbol>
+ <symbol id="fit" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="2.5"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+ <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+ <symbol id="go" viewBox="0 0 24 24"><path d="M5 19 19 5H7m12 0v12"/></symbol>
+ <symbol id="back" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M4 12h16"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+ <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+</svg>
+<header id="mobileHead"><img src="mark.svg" alt="" width="32">Grocery Map <button data-language></button><button data-about aria-label="About the data"><svg><use href="#info"/></svg></button></header>
+<aside id="panel" aria-label="Store explorer">
+ <header class="brand"><img src="mark.svg" width="43" alt=""><div><h1>Grocery Map</h1><p>Croatia <span>·</span> <b id="total"></b> stores</p></div>
+ <button data-language></button><button data-about aria-label="About the data"><svg><use href="#info"/></svg></button>
+ <button class="mobile" id="dismiss" aria-label="Close panel"><svg><use href="#cross"/></svg></button></header>
+ <div id="countyPanel" hidden>
+  <div class="row"><button id="leaveCounties" class="action"><svg><use href="#back"/></svg>Stores</button><button id="pickCounty" class="mobile action">Pick on map</button><span>21 counties</span></div>
+  <select id="district" aria-label="View county statistics"></select>
+  <div id="stats"></div>
+  <button id="applyCounty" class="primary">Explore stores</button>
+ </div>
+ <div class="search"><svg><use href="#search"/></svg><input type="search" id="query" aria-label="Search stores" placeholder="Town, street or store" autocomplete="off"></div>
+ <div id="filters">
+  <div class="selects"><select id="county" aria-label="County"><option value="">All counties</option></select>
+  <select id="format" aria-label="Store format"><option value="">All formats</option></select></div>
+  <section><div class="row"><h2>Chains</h2><button class="action" id="all">Clear all</button></div>
+  <div id="chains"></div>
+  <details id="regions" open><summary>Regional chains</summary><div id="regional"></div></details>
+  <details id="more"><summary><span>Show more</span><b id="optionalCount"></b></summary>
+   <div id="optional"></div><small>Excluded from statistics</small>
+  </details></section>
+  <section class="options">
+   <label class="row">Size dots by format <input type="checkbox" class="switch" id="sizes" checked></label>
+   <div class="legend"><span>Small</span><span>Medium</span><span>Large</span></div>
+   <label class="row extra">Include unconfirmed <input type="checkbox" class="switch" id="extra" checked></label>
+  </section>
+ </div>
+ <div id="directory" hidden>
+  <div class="row"><button id="backBtn" class="action"><svg><use href="#back"/></svg>Filters</button>
+  <label><input id="visibleOnly" type="checkbox" checked> In view only</label></div>
+  <div id="results"></div>
+ </div>
+ <footer><button id="reset">Reset</button><button id="show"><span></span><svg><use href="#list"/></svg></button></footer>
+</aside>
+<main>
+ <div id="map" aria-label="Interactive grocery map of Croatia"></div>
+ <div class="floating counter"><svg><use href="#pin"/></svg><span id="inview" role="status"></span></div>
+ <nav class="floating insights"><button id="countiesBtn"><svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zm6-3v15m6-12v15"/></svg>Counties</button>
+ <button id="funds"><svg viewBox="0 0 24 24"><path d="M4 20V10m7 10V4m7 16v-7" stroke-width="3"/></svg>2025 financials</button></nav>
+ <div class="floating tools"><button id="zoomIn" title="Zoom in" aria-label="Zoom in"><svg><use href="#plus"/></svg></button>
+ <button id="zoomOut" title="Zoom out" aria-label="Zoom out"><svg><use href="#minus"/></svg></button>
+ <button id="fitBtn" title="Fit matching stores" aria-label="Fit matching stores"><svg><use href="#fit"/></svg></button></div>
+ <div class="mobile floating mobileBar"><button id="filterBtn"><svg><use href="#filter"/></svg>Filters</button><button id="listBtn"><svg><use href="#list"/></svg>List</button></div>
+ <button id="cancelPick" class="floating">Tap a county · Cancel</button>
+ <div id="empty" class="floating" hidden>No matches <button class="action" id="clear">Reset filters</button></div>
+ <div id="hint" hidden></div>
+ <div id="credit"></div>
+</main>
+<dialog id="about">
+ <div class="row"><h2>About the data</h2><button aria-label="Close" onclick="this.closest('dialog').close()"><svg><use href="#cross"/></svg></button></div>
+ <p id="asof"></p>
+ <p>Dot size indicates store format. Hollow dots mark unconfirmed locations or unknown formats.</p>
+ <p>Grocery statistics exclude METRO, Tisak and iNovine.</p>
+ <p><a href="https://github.com/MarinoLinic/karta-trgovina#data">Sources and methodology</a> · <a href="https://github.com/MarinoLinic/karta-trgovina/issues">Report a correction</a></p>
+ <p>© EuroGeographics for the administrative boundaries<br>Natural Earth · OpenFreeMap · © OpenStreetMap</p>
+</dialog>
+<dialog id="finance">
+ <header class="row"><h2>2025 financials</h2><button aria-label="Close financials" onclick="this.closest('dialog').close()"><svg><use href="#cross"/></svg></button></header>
+ <p>FINA · Annual change vs. 2024</p>
+ <table id="figures"></table>
+ <div class="notes">
+ <p>Revenue per store = company revenue ÷ 2025 store count.</p>
+ <p>Lidl + Kaufland · Schwarz Group</p>
+ <p><a href="https://www.aztn.hr/ea/wp-content/uploads/2026/09/Prikaz-stanja-trgovina-na-malo-RH-2025-1.pdf" target="_blank" rel="noreferrer">AZTN · Store counts</a></p>
+ </div>
+</dialog>
+<script src="language.js"></script><script src="shares.js"></script><script src="finance.js"></script>
+<script src="vendor/leaflet.js"></script><script src="vendor/maplibre-gl.js"></script><script src="stores.js"></script><script src="region.js"></script><script src="app.js"></script>
+</body></html>
