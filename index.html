@@ -8,7 +8,6 @@
 <meta name="theme-color" content="#08745b">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="vendor/maplibre-gl.css">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -20,12 +19,12 @@
  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
  <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
- <symbol id="go" viewBox="0 0 24 24"><path d="M5 19 19 5H7m12 0v12"/></symbol>
  <symbol id="back" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M4 12h16"/></symbol>
  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
  <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
 </svg>
-<header id="mobileHead"><img src="mark.svg" alt="" width="32">Grocery Map <button data-language></button><button data-about aria-label="About the data"><svg><use href="#info"/></svg></button></header>
+<header id="mobileHead"><img src="mark.svg" alt="" width="30">Grocery Map <button data-language></button><button data-about aria-label="About the data"><svg><use href="#info"/></svg></button></header>
+<div id="mobileChains" class="mobile" aria-label="Chains"></div>
 <aside id="panel" aria-label="Store explorer">
  <header class="brand"><img src="mark.svg" width="43" alt=""><div><h1>Grocery Map</h1><p>Croatia <span>·</span> <b id="total"></b> stores</p></div>
  <button data-language></button><button data-about aria-label="About the data"><svg><use href="#info"/></svg></button>
@@ -42,7 +41,7 @@
   <select id="format" aria-label="Store format"><option value="">All formats</option></select></div>
   <section><div class="row"><h2>Chains</h2><button class="action" id="all">Clear all</button></div>
   <div id="chains"></div>
-  <details id="regions" open><summary>Regional chains</summary><div id="regional"></div></details>
+  <details id="regions" open><summary><span class="summaryTitle">Regional chains</span><button type="button" class="action" id="allRegional">Clear all</button></summary><div id="regional"></div></details>
   <details id="more"><summary><span>Show more</span><b id="optionalCount"></b></summary>
    <div id="optional"></div><small>Excluded from statistics</small>
   </details></section>
@@ -67,7 +66,7 @@
  <div class="floating tools"><button id="zoomIn" title="Zoom in" aria-label="Zoom in"><svg><use href="#plus"/></svg></button>
  <button id="zoomOut" title="Zoom out" aria-label="Zoom out"><svg><use href="#minus"/></svg></button>
  <button id="fitBtn" title="Fit matching stores" aria-label="Fit matching stores"><svg><use href="#fit"/></svg></button></div>
- <div class="mobile floating mobileBar"><button id="filterBtn"><svg><use href="#filter"/></svg>Filters</button><button id="listBtn"><svg><use href="#list"/></svg>List</button></div>
+ <div class="mobile floating mobileBar"><button id="filterBtn"><svg><use href="#filter"/></svg>Chains &amp; filters</button><button id="listBtn"><svg><use href="#list"/></svg><span>List</span></button></div>
  <button id="cancelPick" class="floating">Tap a county · Cancel</button>
  <div id="empty" class="floating" hidden>No matches <button class="action" id="clear">Reset filters</button></div>
  <div id="hint" hidden></div>
@@ -76,7 +75,7 @@
 <dialog id="about">
  <div class="row"><h2>About the data</h2><button aria-label="Close" onclick="this.closest('dialog').close()"><svg><use href="#cross"/></svg></button></div>
  <p id="asof"></p>
- <p>Dot size indicates store format. Hollow dots mark unconfirmed locations or unknown formats.</p>
+ <p>Dot size indicates store format. Lighter solid dots mark unconfirmed locations.</p>
  <p>Grocery statistics exclude METRO, Tisak and iNovine.</p>
  <p><a href="https://github.com/MarinoLinic/karta-trgovina#data">Sources and methodology</a> · <a href="https://github.com/MarinoLinic/karta-trgovina/issues">Report a correction</a></p>
  <p>© EuroGeographics for the administrative boundaries<br>Natural Earth · OpenFreeMap · © OpenStreetMap</p>
@@ -87,10 +86,10 @@
  <table id="figures"></table>
  <div class="notes">
  <p>Revenue per store = company revenue ÷ 2025 store count.</p>
- <p>Lidl + Kaufland · Schwarz Group</p>
+ <p id="schwarzNote"></p>
  <p><a href="https://www.aztn.hr/ea/wp-content/uploads/2026/09/Prikaz-stanja-trgovina-na-malo-RH-2025-1.pdf" target="_blank" rel="noreferrer">AZTN · Store counts</a></p>
  </div>
 </dialog>
 <script src="language.js"></script><script src="shares.js"></script><script src="finance.js"></script>
-<script src="vendor/leaflet.js"></script><script src="vendor/maplibre-gl.js"></script><script src="stores.js"></script><script src="region.js"></script><script src="app.js"></script>
+<script src="vendor/leaflet.js"></script><script src="stores.js"></script><script src="region.js"></script><script src="app.js"></script>
 </body></html>

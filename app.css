@@ -95,10 +95,11 @@ main{position:relative;flex:1;min-width:0;isolation:isolate}
 .store .meta{font-size:12px;color:var(--muted)}
 .store .note{color:#8e5307}
 .leaflet-container a{color:var(--green)}
-.store nav{display:flex;gap:12px;align-items:center;margin-top:16px}
-.store nav a{font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;padding:9px 1px}
-.store nav .primary{color:white;flex:none;padding:9px 14px}
-.store nav svg{width:15px;height:15px}
+.store nav{display:flex;gap:6px;align-items:center;margin-top:16px}
+.store nav a{font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;text-decoration:none;padding:9px 10px;border-radius:9px;white-space:nowrap}
+.store nav a:hover{background:#eff5f3}
+.store nav .primary{color:white;flex:none;padding:9px 14px;background:var(--green)}
+.store nav .primary:hover{color:white;background:#065843}
 dialog{border:none;padding:26px;border-radius:18px;color:var(--ink);width:min(440px,93vw);box-shadow:var(--shadow);max-height:85dvh}
 dialog::backdrop{background:#142c3066}
 dialog p{margin-top:14px;line-height:1.6;font-size:13px;font-weight:500}
@@ -187,8 +188,8 @@ dialog h2{font-size:20px}
  #credit{max-width:75%;text-align:right}
  .store{max-height:calc(100dvh - 270px);overflow-y:auto}
  .leaflet-popup-content{max-width:calc(100vw - 76px)}
- .store nav{gap:9px}
- .store nav .primary{padding:9px}
+ .store nav{gap:6px}
+ .store nav .primary{padding:9px 13px}
  #map:has(.leaflet-popup)~.insights{display:none}
 }
 @media(max-height:550px){
@@ -245,7 +246,30 @@ dialog h2{font-size:20px}
  .brand{gap:7px}
 }
 @media(max-width:740px){
- .insights{left:12px;top:62px}
+ .insights{left:10px;top:10px;padding:3px;gap:2px}
+ .insights button{padding:0 10px;height:32px;font-size:12px}
+ .counter{left:10px;top:52px;padding:6px 10px;font-size:12px;gap:5px}
+ .counter svg{width:15px;height:15px}
+ .tools{right:10px;top:10px}
+ .tools button{width:38px;height:38px}
+ .tools svg{width:19px;height:19px}
+ #mobileHead{padding:9px 12px;font-size:17px;gap:7px}
+ #mobileChains{display:flex!important;flex:none;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:6px 12px 8px;background:#fff;border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch;mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent)}
+ #mobileChains::-webkit-scrollbar{display:none}
+ #mobileChains.at-end{mask-image:none}
+ body:has(#panel.stats) #mobileChains{display:none!important}
+ .chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:999px;border:1px solid #d6dfdc;background:#fff;font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+ .chip:hover{color:var(--ink);background:#f4f8f6}
+ .chip .dot{width:8px;height:8px;margin:0;flex:none}
+ .chip-all{background:var(--green);border-color:var(--green);color:#fff}
+ .chip-all:hover{background:#065843;color:#fff}
+ .chip-sep{flex:none;width:1px;height:18px;background:#d6dfdc;margin:0 2px}
+ #mobileChains.filtered .chip.off{opacity:.45}
+ #mobileChains.filtered .chip.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset;background:var(--tint)}
+ .mobileBar{gap:2px}
+ .mobileBar button{white-space:nowrap;padding:10px 15px;font-size:13.5px}
+ #filterBtn{position:relative}
+ #filterBtn.filtered::after{content:'';position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#ffcf5a;border:1.5px solid var(--green)}
  #panel.stats .brand{display:none}
  #countyPanel>.row>span{display:none}
  #panel.stats{max-height:85dvh}
@@ -261,7 +285,6 @@ dialog h2{font-size:20px}
  .stats:not(.open)~main .mobileBar{display:none!important}
  #panel.stats:not(.open)~main .insights{background:white}
  .leaflet-popup-content{max-width:calc(100vw - 72px)}
- .insights button{font-size:12px}
  .finLink{min-height:33px;margin-top:3px}
  .store nav{margin-top:5px}
  .store nav a{min-height:38px}
@@ -272,11 +295,15 @@ dialog h2{font-size:20px}
  .brand img{width:34px}
  .brand h1{font-size:18px}
  .brand p{font-size:11px}
- .insights button{font-size:11.5px;padding:0 6px}
+ .insights button{font-size:11.5px;padding:0 7px}
+ .mobileBar button{padding:9px 11px;font-size:12.5px;gap:5px}
  .selects select{font-size:13px}
  #mobileHead{gap:6px;padding:8px 11px}
 }
 @media(max-width:890px) and (orientation:landscape) and (max-height:480px){
+ #mobileHead{padding:5px 10px;font-size:15px}
+ #mobileChains{padding:4px 10px 6px}
+ .chip{height:28px;padding:0 9px;font-size:11.5px}
  .brand{padding:7px 0}
  .brand img{width:34px}
  .brand h1{font-size:17px}
@@ -284,10 +311,12 @@ dialog h2{font-size:20px}
  .search{height:36px}
  footer{padding:5px 0}
  footer button{height:36px}
- .insights{left:auto;right:69px;top:10px}
- .insights button{font-size:11px;padding:0 6px}
- .counter{left:10px;top:10px}
- .tools{right:10px;top:10px}
+ .insights{left:10px;top:8px}
+ .insights button{font-size:11px;padding:0 7px;height:30px}
+ .counter{left:10px;top:44px;padding:4px 8px;font-size:11px}
+ .tools{right:10px;top:8px}
+ .tools button{width:34px;height:34px}
+ .mobileBar,#cancelPick{bottom:calc(12px + env(safe-area-inset-bottom))}
 }
 #cancelPick{display:none}
 @media(max-width:980px),(max-height:550px){
@@ -305,15 +334,21 @@ summary{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:38px;l
 summary::-webkit-details-marker{display:none}
 summary:after{content:'';margin-left:auto;width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin-right:5px}
 details[open] summary:after{transform:rotate(225deg)}
+#regions .summaryTitle{order:0}
+#regions summary:after{order:1;margin:0 0 0 6px;flex:none}
+#allRegional{order:2;margin-left:auto;font-size:13px;padding:4px 0;color:var(--green)}
 #more summary{color:var(--green)}
 #optionalCount:not(:empty){border-radius:8px;padding:1px 6px;background:#d9f1e8}
 #more small{display:block;color:var(--muted);margin:7px 0}
-#map.leaflet-grab{cursor:url("grab.svg") 15 14,grab}
-body.leaflet-dragging,body.leaflet-dragging #map.leaflet-container,body.leaflet-dragging #map *{cursor:url("grabbing.svg") 15 14,grabbing!important}
+#map.leaflet-grab{cursor:url("grab.svg") 10 10,grab}
+body.leaflet-dragging,body.leaflet-dragging #map.leaflet-container,body.leaflet-dragging #map *{cursor:url("grabbing.svg") 10 10,grabbing!important}
+#finance a,#figures a{color:#1456c8;text-decoration:none}
+#finance a:hover,#figures a:hover{color:#0d3ea0;text-decoration:underline}
 #credit{max-width:70%;text-align:right}
 @media(max-width:740px){
  #countyPanel{margin-right:-10px;padding-right:10px}
  #credit{max-width:71%;font-size:8px}
  .mobileBar,#cancelPick{bottom:calc(38px + env(safe-area-inset-bottom))}
  summary{min-height:44px}
+ #allRegional{min-height:36px;padding:4px 2px}
 }

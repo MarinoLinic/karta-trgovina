@@ -48,7 +48,7 @@ function renderFinance(){
   result.innerHTML='<thead><tr>'+Object.entries(columns).map(([k,v])=>'<th><button data-sort="'+k+'">'+t(v)+
     (sortKey===k?(direction===1?' ↑':' ↓'):'')+'</button></th>').join('')+'</tr></thead><tbody>'+
     data.map(d=>'<tr class="'+(focusChain===d.chain?'marked':'')+'"><th><i class="dot" style="color:'+colors[d.chain]+'"></i>'+
-      link(d.source,d.chain)+'</th>'+
+      '<a rel="noopener noreferrer" target="_blank" href="'+esc(d.source)+'">'+esc(d.chain)+'</a></th>'+
       '<td data-label="'+t('Revenue')+'">'+euros(d.revenue)+'<small>'+pct(d.growth)+'</small></td>'+
       '<td data-label="'+t('Net result')+'">'+euros(d.profit)+'<small>'+pct(d.change)+'</small></td>'+
       '<td data-label="'+t('Net margin')+'" class="'+(d.margin==null?'':d.margin<0?'negative':'positive')+'">'+(d.margin==null?'—':decimal(d.margin)+'%')+'</td>'+
@@ -58,6 +58,18 @@ function renderFinance(){
     const k=b.dataset.sort;
     direction=k===sortKey?-direction:k==='chain'?1:-1;sortKey=k;renderFinance();
   });
+  const lidl=companies.find(c=>c.chain==='Lidl');
+  const kaufland=companies.find(c=>c.chain==='Kaufland');
+  const note=$('schwarzNote');
+  if(note&&lidl&&kaufland){
+    const rev=lidl.revenue+kaufland.revenue;
+    const prof=lidl.profit+kaufland.profit;
+    const st=(lidl.stores||0)+(kaufland.stores||0);
+    note.textContent=tr(
+      'Grupa Schwarz obuhvaća Lidl i Kaufland — zajedno '+euros(rev)+' prihoda, '+euros(prof)+' neto dobiti i '+count(st)+' trgovina u 2025.',
+      'Schwarz Group comprises Lidl and Kaufland — combined '+euros(rev)+' revenue, '+euros(prof)+' net profit and '+count(st)+' stores in 2025.'
+    );
+  }
 }
 function finance(chain=''){
   focusChain=chain;
