@@ -1,5 +1,16 @@
 ﻿// FINA Info.BIZ 2025, Croatia. Amounts in € millions, changes in percent.
 // Chain, revenue, YoY, net profit, profit YoY, 2025 grocery outlets, company filing summary.
+const websites={
+ Konzum:'https://www.konzum.hr/', Kaufland:'https://www.kaufland.hr/', Lidl:'https://www.lidl.hr/',
+ Plodine:'https://www.plodine.hr/', SPAR:'https://www.spar.hr/', Studenac:'https://www.studenac.hr/',
+ Tommy:'https://www.tommy.hr/', Eurospin:'https://www.eurospin.hr/',
+ 'Trgocentar Zabok':'https://trgocentar.com/', NewMip:'https://new.mip.hr/',
+ 'Gavranović':'https://gavranovic.hr/', Robin:'https://www.robin.hr/',
+ 'PPK Bjelovar':'https://ultragros.hr/clanice/ppk-bjelovar/',
+ 'Slavonija Bošković':'https://slavonija-boskovic.hr/', KTC:'https://www.ktc.hr/',
+ NTL:'https://ntl.hr/', 'Trgovina Krk':'https://trgovina-krk.hr/',
+ Ribola:'https://ribola.hr/', Boso:'https://www.boso.hr/'
+};
 const companies=[
  ['Konzum',1940,-4.66,85.37,67.03,630,'https://infobiz.fina.hr/tvrtka/konzum-plus-d-o-o/OIB-62226620908'],
  ['Kaufland',898.26,12.07,27.41,38.63,52,'https://infobiz.fina.hr/tvrtka/kaufland-hrvatska-k-d/OIB-47432874968'],
@@ -25,7 +36,7 @@ const companies=[
  ['Ribola',127.10,8.37,5.92,-23.66,null,'https://infobiz.fina.hr/subjekt/ribola-d-o-o/OIB-61395607720'],
  ['Boso',182.07,8.68,5.79,-3.06,null,'https://infobiz.fina.hr/subjekt/boso-d-o-o/OIB-91958721295']
 ].map(([chain,revenue,growth,profit,change,stores,source])=>({
- chain,revenue,growth,profit,change,stores,source,
+ chain,revenue,growth,profit,change,stores,source,website:websites[chain],
  margin:revenue>0&&profit!=null?100*profit/revenue:null,
  per:stores>0&&revenue!=null?revenue/stores:null
 }));
@@ -48,7 +59,7 @@ function renderFinance(){
   result.innerHTML='<thead><tr>'+Object.entries(columns).map(([k,v])=>'<th><button data-sort="'+k+'">'+t(v)+
     (sortKey===k?(direction===1?' ↑':' ↓'):'')+'</button></th>').join('')+'</tr></thead><tbody>'+
     data.map(d=>'<tr class="'+(focusChain===d.chain?'marked':'')+'"><th><i class="dot" style="color:'+colors[d.chain]+'"></i>'+
-      '<a rel="noopener noreferrer" target="_blank" href="'+esc(d.source)+'">'+esc(d.chain)+'</a></th>'+
+      '<a rel="noopener noreferrer" target="_blank" href="'+esc(d.website)+'">'+esc(d.chain)+'</a></th>'+
       '<td data-label="'+t('Revenue')+'">'+euros(d.revenue)+'<small>'+pct(d.growth)+'</small></td>'+
       '<td data-label="'+t('Net result')+'">'+euros(d.profit)+'<small>'+pct(d.change)+'</small></td>'+
       '<td data-label="'+t('Net margin')+'" class="'+(d.margin==null?'':d.margin<0?'negative':'positive')+'">'+(d.margin==null?'—':decimal(d.margin)+'%')+'</td>'+

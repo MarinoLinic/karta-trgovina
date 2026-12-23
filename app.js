@@ -143,7 +143,8 @@ const map = L.map('map', {zoomControl:false, attributionControl:false, zoomSnap:
 L.control.scale({imperial:false}).addTo(map);
 
 let streets, ready = false, failed = false, mlState = 0; // 0=idle, 1=loading, 2=loaded, -1=failed
-let lastStreetW = 0, lastStreetH = 0;
+let lastStreetW = 0, lastStreetH = 0, streetShown = false;
+let lastLiveZ = -1, lastLiveLat = NaN, lastLiveLng = NaN, lastLiveW = 0, lastLiveH = 0;
 const streetPane = L.DomUtil.create('div', '', map.getPane('mapPane'));
 streetPane.style.cssText = 'position:absolute;pointer-events:none;z-index:200';
 const credit = '<a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>';
@@ -179,6 +180,7 @@ function syncStreets() {
   const z = map.getZoom();
   if (z >= 8.5 && mlState === 0) loadMapLibre();
   const show = z >= 9.5;
+  streetShown = show;
   streetPane.style.display = show ? 'block' : 'none';
   streetPane.style.opacity = ready ? '1' : '0';
   const boundaries = tr('© EuroGeographics za administrativne granice', '© EuroGeographics for the administrative boundaries');
@@ -190,6 +192,7 @@ function syncStreets() {
   streetPane.style.width = size.x + 'px';
   streetPane.style.height = size.y + 'px';
   L.DomUtil.setPosition(streetPane, map.containerPointToLayerPoint([0, 0]));
+  lastLiveZ = z; lastLiveLat = center.lat; lastLiveLng = center.lng; lastLiveW = size.x; lastLiveH = size.y;
   if (!streets && !failed) {
     try {
       streets = new maplibregl.Map({container:streetPane, interactive:false, attributionControl:false,
@@ -198,6 +201,17 @@ function syncStreets() {
       streets.on('style.load', () => {
         if (streets.getLayer('water')) streets.setPaintProperty('water', 'fill-color', '#cbe5ee');
         if (streets.getLayer('waterway')) streets.setPaintProperty('waterway', 'line-color', '#87c9e6');
+      });
+      streets.on('render', () => {
+        if (!ready || !streets || map.getZoom() < 9.5) return;
+        const sc = streets.getCenter();
+        const lp = map.latLngToLayerPoint([sc.lat, sc.lng]);
+        L.DomUtil.setPosition(streetPane, lp.subtract([lastStreetW / 2, lastStreetH / 2]));
+        if (pending) {
+          cancelAnimationFrame(pending);
+          pending = 0;
+          draw();
+        }
       });
       streets.on('load', () => { ready = true; syncStreets(); clearBackground(); });
       streets.on('error', () => {
@@ -215,6 +229,27 @@ function syncStreets() {
     }
     streets.jumpTo(camera);
   }
+}
+
+function syncStreetLive() {
+  const z = map.getZoom(), center = map.getCenter(), size = map.getSize();
+  if (z === lastLiveZ && center.lat === lastLiveLat && center.lng === lastLiveLng && size.x === lastLiveW && size.y === lastLiveH) return;
+  lastLiveZ = z; lastLiveLat = center.lat; lastLiveLng = center.lng; lastLiveW = size.x; lastLiveH = size.y;
+  if (z >= 8.5 && mlState === 0) loadMapLibre();
+  const show = z >= 9.5;
+  if (show !== streetShown) {
+    syncStreets();
+    return;
+  }
+  if (!show || !streets) return;
+  if (size.x !== lastStreetW || size.y !== lastStreetH) {
+    streetPane.style.width = size.x + 'px';
+    streetPane.style.height = size.y + 'px';
+    streets.resize();
+    lastStreetW = size.x; lastStreetH = size.y;
+  }
+  L.DomUtil.setPosition(streetPane, map.containerPointToLayerPoint([0, 0]));
+  streets.jumpTo({center:[center.lng, center.lat], zoom:z - 1});
 }
 
 const background = L.DomUtil.create('canvas', 'leaflet-zoom-hide', map.getPane('mapPane'));
@@ -527,24 +562,12 @@ const dimBuckets = Array.from({length:3 * bucketCount}, () => []);
 const tierCounts = [0, 0, 0];
 const dimTierCounts = [0, 0, 0];
 
-function drawBucketGroup(ctx, group, counts, radii, lw, pad, alpha) {
+function drawBucketGroup(ctx, group, counts, radii, pad, alpha) {
   ctx.globalAlpha = alpha;
   for (let sz = 0; sz < 3; sz++) {
     if (!counts[sz]) continue;
     const r = radii[sz];
-    const ro = r + lw * 0.5;
     const off = sz * bucketCount;
-    ctx.beginPath();
-    for (let b = 0; b < bucketCount; b++) {
-      const arr = group[off + b];
-      for (let i = 0; i < arr.length; i++) {
-        const x = arr[i].x + pad, y = arr[i].y + pad;
-        ctx.moveTo(x + ro, y);
-        ctx.arc(x, y, ro, 0, TAU);
-      }
-    }
-    ctx.fillStyle = '#fff';
-    ctx.fill();
     for (let b = 0; b < bucketCount; b++) {
       const arr = group[off + b];
       if (!arr.length) continue;
@@ -610,12 +633,16 @@ function draw() {
   }
 
   if (z < 9.5) labels(ctx, z, pad);
-  const lw = z < 9 ? 0.75 : 1.35;
-  if (statsOpen) drawBucketGroup(ctx, dimBuckets, dimTierCounts, radii, lw, pad, 0.23);
-  drawBucketGroup(ctx, buckets, tierCounts, radii, lw, pad, 1);
+  if (statsOpen) drawBucketGroup(ctx, dimBuckets, dimTierCounts, radii, pad, 0.23);
+  drawBucketGroup(ctx, buckets, tierCounts, radii, pad, 1);
 
   if (activeNode) {
     ctx.globalAlpha = 1;
+    ctx.beginPath();
+    ctx.arc(activeNode.x + pad, activeNode.y + pad, activeNode.r + 1.5, 0, TAU);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#fff';
+    ctx.stroke();
     ctx.beginPath();
     ctx.arc(activeNode.x + pad, activeNode.y + pad, activeNode.r + 4, 0, TAU);
     ctx.lineWidth = 2;
@@ -642,8 +669,13 @@ function settled() {
   if (inList) renderList();
 }
 map.on('moveend', () => { moveendRan = true; settled(); });
+map.on('zoom', () => {
+  syncStreetLive();
+  if (needsMoveRedraw() && !pending) pending = requestAnimationFrame(() => { pending = 0; draw(); });
+});
 map.on('move', () => {
   $('hint').hidden = true;
+  syncStreetLive();
   if (!needsMoveRedraw()) return;
   if (!pending) pending = requestAnimationFrame(() => { pending = 0; draw(); });
 });

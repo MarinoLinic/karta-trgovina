@@ -121,9 +121,10 @@ dialog h2{font-size:20px}
  .selects{margin-bottom:16px}
  .counter{left:12px;top:12px;padding:9px 12px}
  .tools{right:12px;top:12px}
- .mobileBar{bottom:calc(30px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:4px;border-radius:16px}
- .mobileBar button{padding:11px 18px;font-size:14px}
- #filterBtn{color:white;background:var(--green);border-radius:12px}
+ .mobileBar{bottom:calc(30px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:none;border:none;box-shadow:none;padding:0;gap:8px}
+ .mobileBar button{background:#fff;color:var(--ink);border:1px solid #213c3318;box-shadow:var(--shadow);border-radius:999px;height:44px;padding:0 16px;font-size:13.5px;white-space:nowrap}
+ .mobileBar button:active{background:#eef6f3}
+ .mobileBar svg{color:var(--green)}
  .leaflet-control-scale{margin:0 0 6px 9px!important}
  footer{padding-bottom:max(14px,env(safe-area-inset-bottom))}
  #credit{font-size:9px}
@@ -266,10 +267,9 @@ dialog h2{font-size:20px}
  .chip-sep{flex:none;width:1px;height:18px;background:#d6dfdc;margin:0 2px}
  #mobileChains.filtered .chip.off{opacity:.45}
  #mobileChains.filtered .chip.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset;background:var(--tint)}
- .mobileBar{gap:2px}
- .mobileBar button{white-space:nowrap;padding:10px 15px;font-size:13.5px}
  #filterBtn{position:relative}
- #filterBtn.filtered::after{content:'';position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#ffcf5a;border:1.5px solid var(--green)}
+ #filterBtn.filtered{background:#e8f4ee;border-color:var(--green);color:var(--green)}
+ #filterBtn.filtered::after{content:'';position:absolute;top:5px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--green);border:1.5px solid #e8f4ee}
  #panel.stats .brand{display:none}
  #countyPanel>.row>span{display:none}
  #panel.stats{max-height:85dvh}
@@ -296,7 +296,8 @@ dialog h2{font-size:20px}
  .brand h1{font-size:18px}
  .brand p{font-size:11px}
  .insights button{font-size:11.5px;padding:0 7px}
- .mobileBar button{padding:9px 11px;font-size:12.5px;gap:5px}
+ .mobileBar{gap:6px}
+ .mobileBar button{height:42px;padding:0 12px;font-size:12.5px;gap:5px}
  .selects select{font-size:13px}
  #mobileHead{gap:6px;padding:8px 11px}
 }
@@ -317,6 +318,7 @@ dialog h2{font-size:20px}
  .tools{right:10px;top:8px}
  .tools button{width:34px;height:34px}
  .mobileBar,#cancelPick{bottom:calc(12px + env(safe-area-inset-bottom))}
+ .mobileBar button{height:38px;padding:0 13px;font-size:12.5px}
 }
 #cancelPick{display:none}
 @media(max-width:980px),(max-height:550px){

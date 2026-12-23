@@ -60,7 +60,7 @@ const translations = {
   'Grocery statistics exclude METRO, Tisak and iNovine.':'Statistika ne obuhvaća METRO, Tisak i iNovine.',
   'Sources and methodology':'Izvori i metodologija','Report a correction':'Prijavi pogrešku',
   '© EuroGeographics for the administrative boundaries':'© EuroGeographics za administrativne granice',
-  'FINA · Annual change vs. 2024':'FINA · Promjena u odnosu na 2024.',
+  'Annual change vs. 2024':'Promjena u odnosu na 2024.',
   'Revenue per store = company revenue ÷ 2025 store count.':'Prihod po lokaciji = prihodi tvrtke ÷ broj trgovina 2025.',
   'AZTN · Store counts':'AZTN · Broj trgovina'
 };
