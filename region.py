@@ -38,11 +38,8 @@ def coords(geom, epsilon):
 
 land, roads, rivers, counties = [], [], [], []
 for record, geom in features('nat', 'admin_0_countries'):
-    if not geom.is_empty:
-        if record.ADM0_A3 == 'HRV':
-            croatia = coords(geom, .002)
-        else:
-            land.append(coords(geom, .006))
+    if not geom.is_empty and record.ADM0_A3 != 'HRV':
+        land.append(coords(geom, .006))
 boundary = cache / 'hr'
 if not boundary.exists():
     url = 'https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_01M_2024_4326_LEVL_3.geojson'

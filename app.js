@@ -99,6 +99,7 @@ function ensureSorted() {
   sortedReady = true;
   const cmp = (a, b) => collate.compare(a.city, b.city) || collate.compare(a.street, b.street);
   records.sort(cmp);
+  groceries.sort(cmp);
   if (matched !== records && matched !== groceries) matched.sort(cmp);
   if (visible.length) visible.sort(cmp);
 }
@@ -259,7 +260,7 @@ dots.style.cssText = 'position:absolute;pointer-events:none';
 const bgCtx = background.getContext('2d');
 const dotsCtx = dots.getContext('2d');
 
-let matched = groceries, visible = [], active = null, hit = [], inList = false, pending = 0;
+let matched = groceries, visible = [], active = null, inList = false, pending = 0;
 let national = true, currentPopup = null, beforeCounty, moveendRan = false;
 let lastDraw = {z:-1, ox:0, oy:0, pad:0, w:0, h:0};
 
@@ -592,7 +593,6 @@ function draw() {
   if (!(z >= 9.5 && ready)) geography(bg, z, origin, pad);
   boundaryLayer(ctx, z, origin, pad);
 
-  hit = [];
   visible = [];
   ensureGrid(size.x, size.y, pad);
   for (let i = 0; i < buckets.length; i++) { buckets[i].length = 0; dimBuckets[i].length = 0; }
@@ -613,10 +613,7 @@ function draw() {
     if (x < minX || y < minY || x > maxX || y > maxY) continue;
     const r = radii[s.size];
     const node = {x, y, r, s};
-    if (x >= 0 && y >= 0 && x <= size.x && y <= size.y) {
-      visible.push(s);
-      hit.push(node);
-    }
+    if (x >= 0 && y >= 0 && x <= size.x && y <= size.y) visible.push(s);
     const cx = ((x + pad) / CELL) | 0, cy = ((y + pad) / CELL) | 0;
     if (cx >= 0 && cy >= 0 && cx < gridCols && cy < gridRows) {
       grid[cy * gridCols + cx].push(node);
@@ -666,7 +663,7 @@ function settled() {
   if (pending) { cancelAnimationFrame(pending); pending = 0; }
   syncStreets();
   draw();
-  if (inList) renderList();
+  if (inList && $('visibleOnly').checked) renderList();
 }
 map.on('moveend', () => { moveendRan = true; settled(); });
 map.on('zoom', () => {
@@ -1013,6 +1010,7 @@ function update(refit = false, keepView = false) {
     settled();
     if (!keepView && !visible.length && matched.length && !inList) fit();
   }
+  if (inList && !$('visibleOnly').checked) renderList();
 }
 
 $('all').onclick = () => {

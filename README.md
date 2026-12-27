@@ -16,6 +16,8 @@ Download the repository and open [index.html](index.html) in a modern browser. N
 
 Press **/** to search and **Esc** to return. On mobile, tap chain pills above the map to legend-check or filter networks, or use **Lanci i filtri** and **Popis**. Open **Županije** to pick a county or **Financije 2025.** to compare companies.
 
+The store list uses Croatian alphabetical order by town and street. Turn off **In view only** to keep your place in the full results while panning the map.
+
 <img src="docs/screenshots/county-mobile.png" width="310" alt="County sales share ranges on mobile">
 
 ## Data
