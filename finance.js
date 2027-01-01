@@ -5,7 +5,8 @@ const websites={
  Plodine:'https://www.plodine.hr/', SPAR:'https://www.spar.hr/', Studenac:'https://www.studenac.hr/',
  Tommy:'https://www.tommy.hr/', Eurospin:'https://www.eurospin.hr/',
  'Trgocentar Zabok':'https://trgocentar.com/', NewMip:'https://new.mip.hr/',
- 'Gavranović':'https://gavranovic.hr/', Robin:'https://www.robin.hr/',
+ 'Gavranović':'https://gavranovic.hr/', 'Jadranka trgovina':'https://jadranka-trgovina.com/',
+ Robin:'https://www.robin.hr/',
  'PPK Bjelovar':'https://ultragros.hr/clanice/ppk-bjelovar/',
  'Slavonija Bošković':'https://slavonija-boskovic.hr/', KTC:'https://www.ktc.hr/',
  NTL:'https://ntl.hr/', 'Trgovina Krk':'https://trgovina-krk.hr/',
@@ -26,6 +27,7 @@ const companies=[
  ['NewMip',135.30,-4.24,2.85,-28.99,null,'https://infobiz.fina.hr/tvrtka/newmip-d-o-o/OIB-22916544397'],
  // Revenue YoY from the exact filing totals reproduced at https://www.companywall.hr/tvrtka/gavranovic-doo/MMxs2A90
  ['Gavranović',79.52,1.15,4.79,-25.22,null,'https://infobiz.fina.hr/tvrtka/gavranovic-d-o-o/OIB-62423481209'],
+ ['Jadranka trgovina',38.62,6.71,0.172530,-76.29,null,'https://infobiz.fina.hr/tvrtka/jadranka-trgovina-d-o-o/OIB-02198337590'],
  ['Robin',36.16,10.27,0.283461,35.30,null,'https://infobiz.fina.hr/subjekt/robin-d-o-o/OIB-50691424765'],
  ['PPK Bjelovar',34.79,6.27,0.693810,-39.75,null,'https://infobiz.fina.hr/tvrtka/ppk-bjelovar-d-d/OIB-37828020359'],
  ['Slavonija Bošković',45.49,14.15,1.93,1.39,null,'https://infobiz.fina.hr/subjekt/slavonija-boskovic-d-o-o/OIB-70158661792'],

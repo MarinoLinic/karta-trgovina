@@ -6,7 +6,7 @@
 
 Pretražite prehrambene trgovine u Hrvatskoj po lancu, mjestu, adresi, veličini ili županiji. Usporedite udjele po županijama i financijske rezultate za 2025.
 
-Croatian grocery map with English labels available via **EN**. The December 2026 snapshot covers 4,860 listings across 19 grocery networks and all 21 counties. **Prikaži više** adds METRO, Tisak and iNovine to the map. These 774 optional listings are excluded from grocery statistics.
+Croatian grocery map with English labels available via **EN**. The map covers 4,878 listings across 20 grocery networks and all 21 counties. **Prikaži više** adds METRO, Tisak and iNovine to the map. These 774 optional listings are excluded from grocery statistics.
 
 ![Karta trgovina on desktop](docs/screenshots/map.png)
 
@@ -23,6 +23,7 @@ The store list uses Croatian alphabetical order by town and street. Turn off **I
 ## Data
 
 - **Locations.** [stores.js](stores.js) combines retailer directories, [NajCijena](https://najcijena.hr/), [Cijene](https://cijene.dev/) branch lists, [Ultra gros](https://ultragros.hr/clanice/), [Lehem](https://lehem.hr/) and [DGU address data](https://geoportal.dgu.hr/services/atom/ad/xml). The base snapshot is from 22 December 2026 and the regional supplement from 23 December. See the collection scripts for retailer URLs and manual matches.
+- **Jadranka trgovina.** The [regional supplement](jadranka.json) includes 18 grocery locations, seven of them seasonal, from the [retailer directory](https://jadranka-trgovina.com/radno-vrijeme-i-lokacije-trgovina/) checked on 1 January 2027. The rebuild reads this checked-in supplement.
 - **Coverage.** A listing may be seasonal, outdated or approximate. The map flags 52 grocery entries with uncertain operating status. Some locations share coordinates. Addresses without a reliable map position were omitted. Lighter solid dots indicate unconfirmed locations. Dot sizes use format groups. Ten entries link to published areas, including leased premises.
 - **NewMip.** Trgovina Krk absorbed NewMip on 18 June 2026. For comparison with the 2025 charts, the map groups the former network separately using the successor’s 126-series identifiers through 126424. This is a reconstruction. Each included branch counts once. The NTL layer excludes separately mapped member chains.
 - **County shares.** [AZTN, pp. 12–16](https://www.aztn.hr/ea/wp-content/uploads/2026/09/Prikaz-stanja-trgovina-na-malo-RH-2025-1.pdf#page=12) reports 2025 turnover ranges for each county’s five leading grocers. Bars run from zero to the upper bound. The separate location chart divides each network’s listing count by all mapped grocery listings in that county, independent of filters.

@@ -352,7 +352,7 @@ def regional_stores():
     # June 2026. Its shop numbers now occur in Krk's 126xxx series. Use the
     # current directory for pins, with the old network as a separate filter.
     rows = []
-    for file in ('regional_a.json', 'regional_b.json'):
+    for file in ('regional_a.json', 'regional_b.json', 'jadranka.json'):
         rows.extend(json.loads((root / file).read_text(encoding='utf-8-sig')))
     former = {s['code']: s for s in rows if s['chain'] == 'NewMip'}
     for s in rows:

@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const small = matchMedia('(max-width:740px)');
 const mainChains = {Konzum:'#df3542', Lidl:'#255be1', Kaufland:'#852fb0', Plodine:'#e0710b',
   Tommy:'#d12c88', SPAR:'#008454', Studenac:'#098ba5', Eurospin:'#234474'};
-const regionalChains = {Boso:'#693513', Gavranović:'#9a6f04', KTC:'#bc5033', NewMip:'#843c52',
+const regionalChains = {Boso:'#693513', Gavranović:'#9a6f04', 'Jadranka trgovina':'#116553', KTC:'#bc5033', NewMip:'#843c52',
   NTL:'#614a86', 'PPK Bjelovar':'#966948', Ribola:'#ad8063', Robin:'#607b1c',
   'Slavonija Bošković':'#754e34', 'Trgocentar Zabok':'#c48f1b', 'Trgovina Krk':'#924435'};
 const optionalChains = {METRO:'#424e5b', Tisak:'#747b81', iNovine:'#9a9fa9'};
